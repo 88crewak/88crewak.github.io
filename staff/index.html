@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>รายงานพนักงาน Hop Chafe</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="รายงานพนักงาน">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" href="icon-192.png">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background: #1a1a2e;
+      overflow: hidden;
+      font-family: sans-serif;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    #loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1a1a2e;
+      color: #D4A24C;
+      font-size: 15px;
+      z-index: 10;
+      transition: opacity 0.3s;
+    }
+  </style>
+</head>
+<body>
+  <div id="loader">กำลังเปิดหน้ารายงาน...</div>
+  <iframe id="appFrame" src="https://script.google.com/macros/s/AKfycbzrhaRDakl9Prbgimuh2pzwxQ7S4FUVvakVxsOCIYrmoX-Ml1yBO72a9f42lsCxAraRyA/exec?page=staffmenu" allow="clipboard-write" title="รายงานพนักงาน"></iframe>
+
+  <script>
+    var BASE = 'https://script.google.com/macros/s/AKfycbzrhaRDakl9Prbgimuh2pzwxQ7S4FUVvakVxsOCIYrmoX-Ml1yBO72a9f42lsCxAraRyA/exec';
+    var ALLOWED = ['staffmenu', 'morningreport', 'eveningreport'];
+    var frame = document.getElementById('appFrame');
+
+    frame.addEventListener('load', function () {
+      var loader = document.getElementById('loader');
+      loader.style.opacity = '0';
+      setTimeout(function () { loader.style.display = 'none'; }, 300);
+    });
+
+    // หน้ารายงานในเฟรมส่งคำสั่งเปลี่ยนหน้ามาที่นี่ (เช่น กด ✕ กลับเมนู)
+    // รับเฉพาะ 3 หน้าของพนักงานเท่านั้น และเฉพาะข้อความจาก googleusercontent.com
+    window.addEventListener('message', function (e) {
+      if (!/\.googleusercontent\.com$/.test(String(e.origin).replace(/^https?:\/\//, ''))) return;
+      var page = e.data && e.data.hcNav;
+      if (ALLOWED.indexOf(page) === -1) return;
+      frame.src = BASE + '?page=' + page;
+    });
+  </script>
+</body>
+</html>
